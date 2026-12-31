@@ -1,8 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { LogIn, Menu, X } from "lucide-react";
-import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
 import { NAV_LINKS } from "@/lib/site";
@@ -99,12 +98,6 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link
-            href="/investor-login"
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] text-slate-300 transition-colors hover:text-white"
-          >
-            <LogIn className="h-3.5 w-3.5" aria-hidden /> Investor Login
-          </Link>
           <MagneticButton href={href("enquiry")} variant="glow" size="sm">
             Become an Investor
           </MagneticButton>
@@ -165,13 +158,6 @@ export function Navbar() {
                 ))}
               </ul>
               <div className="mt-5 flex flex-col gap-3">
-                <Link
-                  href="/investor-login"
-                  onClick={() => setOpen(false)}
-                  className="btn-glass"
-                >
-                  <LogIn className="h-4 w-4" aria-hidden /> Investor Login
-                </Link>
                 <a href={href("enquiry")} onClick={(e) => go(e, "enquiry")} className="btn-glass btn-glow">
                   Become an Investor
                 </a>
