@@ -1,0 +1,14 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/admin/page": "/admin",
+  "/api/chat/route": "/api/chat",
+  "/api/enquiries/route": "/api/enquiries",
+  "/api/health/route": "/api/health",
+  "/icon.svg/route": "/icon.svg",
+  "/investor-login/page": "/investor-login",
+  "/page": "/",
+  "/privacy/page": "/privacy",
+  "/risk-disclosure/page": "/risk-disclosure",
+  "/terms/page": "/terms"
+}
