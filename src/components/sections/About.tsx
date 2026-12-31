@@ -1,5 +1,4 @@
 import { Hammer, Lightbulb, TrendingUp } from "lucide-react";
-import Image from "next/image";
 import { TiltCard } from "@/components/ui/Glass";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -47,12 +46,11 @@ export function About() {
             <div aria-hidden className="orb inset-10 bg-electric/20" />
             <TiltCard className="absolute inset-0 overflow-hidden rounded-[2rem] p-2" max={5}>
               <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
-                <Image
-                  src="/images/about-visual.jpg"
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/about-visual.png"
                   alt="Abstract futuristic glass and light composition representing AppFR's technology vision"
-                  fill
-                  sizes="(min-width: 1024px) 560px, 100vw"
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/10" />
               </div>
