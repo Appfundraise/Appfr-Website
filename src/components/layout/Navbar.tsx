@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Plus } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
 import { NAV_LINKS } from "@/lib/site";
@@ -64,7 +64,7 @@ export function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className={`glass-nav relative z-[80] flex w-full max-w-7xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6 ${
+        className={`glass-nav relative z-[110] flex w-full max-w-7xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6 ${
           scrolled ? "is-scrolled" : ""
         }`}
       >
@@ -109,16 +109,22 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white lg:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-white/30 hover:bg-white/10 active:scale-95 lg:hidden"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <motion.span
+            animate={{ rotate: open ? 45 : 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="grid place-items-center"
+          >
+            <Plus className="h-5 w-5" strokeWidth={2} />
+          </motion.span>
         </button>
       </motion.nav>
 
       <AnimatePresence>
         {open && (
           <>
-            {/* Backdrop — high z-index to cover everything */}
+            {/* Backdrop — sits below navbar & menu panel */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -128,39 +134,53 @@ export function Navbar() {
               className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-md lg:hidden"
             />
 
-            {/* Menu panel — above backdrop */}
+            {/* Menu panel — fixed wrapper prevents any layout stretch on navbar */}
             <motion.div
               id="mobile-menu"
-              initial={{ opacity: 0, y: -16, scale: 0.98 }}
+              initial={{ opacity: 0, y: -14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="glass glass-strong fixed inset-x-3 top-[4.6rem] z-[100] max-h-[calc(100dvh-6rem)] overflow-auto rounded-3xl p-5 sm:inset-x-6 lg:hidden"
+              exit={{ opacity: 0, y: -10, scale: 0.97 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-3 top-[4.85rem] z-[100] mx-auto max-w-lg sm:inset-x-6 lg:hidden"
             >
-              <ul className="flex flex-col">
-                {NAV_LINKS.map((l, i) => (
-                  <motion.li
-                    key={l.id}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * i + 0.1 }}
+              <div className="glass glass-strong max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl p-4 sm:p-5">
+                <ul className="flex flex-col gap-1">
+                  {NAV_LINKS.map((l, i) => {
+                    const isActive = isHome && active === l.id;
+                    return (
+                      <motion.li
+                        key={l.id}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.04 * i + 0.05 }}
+                      >
+                        <a
+                          href={href(l.id)}
+                          onClick={(e) => go(e, l.id)}
+                          aria-current={isActive ? "true" : undefined}
+                          className={`flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                            isActive
+                              ? "border border-white/15 bg-white/[0.08] text-white"
+                              : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
+                          }`}
+                        >
+                          <span>{l.label}</span>
+                          {isActive && <span className="h-1.5 w-1.5 rounded-full bg-electric" />}
+                        </a>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+
+                <div className="mt-4 border-t border-white/10 pt-4">
+                  <a
+                    href={href("enquiry")}
+                    onClick={(e) => go(e, "enquiry")}
+                    className="btn-glass btn-glow w-full justify-center px-5 py-3 text-sm font-medium"
                   >
-                    <a
-                      href={href(l.id)}
-                      onClick={(e) => go(e, l.id)}
-                      className={`block border-b border-white/5 px-2 py-3.5 text-base ${
-                        isHome && active === l.id ? "text-white" : "text-slate-400"
-                      }`}
-                    >
-                      {l.label}
-                    </a>
-                  </motion.li>
-                ))}
-              </ul>
-              <div className="mt-5 flex flex-col gap-3">
-                <a href={href("enquiry")} onClick={(e) => go(e, "enquiry")} className="btn-glass btn-glow">
-                  Become an Investor
-                </a>
+                    Become an Investor
+                  </a>
+                </div>
               </div>
             </motion.div>
           </>

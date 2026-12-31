@@ -26,6 +26,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
   background: #04060c;
+  overflow-x: clip;
 }
 
 body {
@@ -33,7 +34,7 @@ body {
   color: #bfdbfe;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -63,6 +64,7 @@ body {
 }
 
 /* ---------- Glass system ---------- */
+@layer components {
 .glass {
   position: relative;
   background:
@@ -252,6 +254,7 @@ textarea:focus-visible {
 .btn-sm {
   padding: 0.6rem 1.15rem;
   font-size: 0.82rem;
+}
 }
 
 /* ---------- Form ---------- */
