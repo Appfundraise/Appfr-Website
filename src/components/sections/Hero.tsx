@@ -65,15 +65,15 @@ export function Hero() {
         <div className="trail left-[10%] top-[52%]" style={{ animationDelay: "-3s", width: "28vw" }} />
         <div className="trail left-[30%] top-[72%]" style={{ animationDelay: "-5s", width: "34vw" }} />
 
-        {/* Character-animated Space PNGs — desktop only (mobile-la overlap aagadhu) */}
-        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
+        {/* Space PNGs — visible on mobile too, but dimmed and behind content */}
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-40 md:opacity-100">
           {/* 1. SATURN */}
           <div className="absolute left-[8%] top-[78%] z-10" style={{ animation: "saturnSpin 32s ease-in-out infinite" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/saturn.png"
               alt=""
-              className="w-[160px] will-change-transform"
+              className="w-[90px] will-change-transform md:w-[160px]"
               style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.65))" }}
             />
           </div>
@@ -84,7 +84,7 @@ export function Hero() {
             <img
               src="/blackhole.png"
               alt=""
-              className="w-[180px] will-change-transform"
+              className="w-[100px] will-change-transform md:w-[180px]"
               style={{
                 filter:
                   "brightness(1.25) contrast(1.2) drop-shadow(0 0 24px rgba(59,130,246,0.85)) drop-shadow(0 0 48px rgba(37,99,235,0.45))",
@@ -99,7 +99,7 @@ export function Hero() {
               <img
                 src="/astronaut.png"
                 alt=""
-                className="w-[150px] will-change-transform"
+                className="w-[85px] will-change-transform md:w-[150px]"
                 style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.6))" }}
               />
             </div>
@@ -111,7 +111,7 @@ export function Hero() {
             <img
               src="/orbit.png"
               alt=""
-              className="w-[180px] will-change-transform"
+              className="w-[100px] will-change-transform md:w-[180px]"
               style={{
                 filter:
                   "brightness(1.25) contrast(1.15) drop-shadow(0 0 20px rgba(96,165,250,0.8)) drop-shadow(0 0 40px rgba(59,130,246,0.5))",
@@ -126,7 +126,7 @@ export function Hero() {
               <img
                 src="/satellite.png"
                 alt=""
-                className="w-[120px] will-change-transform"
+                className="w-[70px] will-change-transform md:w-[120px]"
                 style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.65))" }}
               />
             </div>
@@ -139,7 +139,7 @@ export function Hero() {
               <img
                 src="/alien.png"
                 alt=""
-                className="w-[130px] will-change-transform"
+                className="w-[75px] will-change-transform md:w-[130px]"
                 style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.6))" }}
               />
             </div>
@@ -152,7 +152,7 @@ export function Hero() {
               <img
                 src="/ufo.png"
                 alt=""
-                className="w-[150px] will-change-transform"
+                className="w-[85px] will-change-transform md:w-[150px]"
                 style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 20px rgba(59,130,246,0.75))" }}
               />
             </div>
