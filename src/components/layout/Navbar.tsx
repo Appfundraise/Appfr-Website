@@ -59,13 +59,13 @@ export function Navbar() {
   const href = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-6 sm:pt-5">
+    <header className="fixed inset-x-0 top-0 z-[80] flex justify-center px-3 pt-3 sm:px-6 sm:pt-5">
       <motion.nav
         aria-label="Primary"
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className={`glass-nav relative z-50 flex w-full max-w-7xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6 ${
+        className={`glass-nav relative z-[80] flex w-full max-w-7xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6 ${
           scrolled ? "is-scrolled" : ""
         }`}
       >
@@ -125,24 +125,24 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <>
-            {/* Backdrop */}
+            {/* Backdrop — high z-index to cover everything */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-md lg:hidden"
             />
 
-            {/* Menu panel — fixed so it always stays above hero elements */}
+            {/* Menu panel — above backdrop */}
             <motion.div
               id="mobile-menu"
               initial={{ opacity: 0, y: -16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="glass glass-strong fixed inset-x-3 top-[4.6rem] z-50 max-h-[calc(100dvh-6rem)] overflow-auto rounded-3xl p-5 sm:inset-x-6 lg:hidden"
+              className="glass glass-strong fixed inset-x-3 top-[4.6rem] z-[100] max-h-[calc(100dvh-6rem)] overflow-auto rounded-3xl p-5 sm:inset-x-6 lg:hidden"
             >
               <ul className="flex flex-col">
                 {NAV_LINKS.map((l, i) => (

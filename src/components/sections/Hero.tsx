@@ -65,105 +65,108 @@ export function Hero() {
         <div className="trail left-[10%] top-[52%]" style={{ animationDelay: "-3s", width: "28vw" }} />
         <div className="trail left-[30%] top-[72%]" style={{ animationDelay: "-5s", width: "34vw" }} />
 
-        {/* Space PNGs — visible on mobile too, but dimmed and behind content */}
-        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-40 md:opacity-100">
-          {/* 1. SATURN */}
-          <div className="absolute left-[8%] top-[78%] z-10" style={{ animation: "saturnSpin 32s ease-in-out infinite" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/saturn.png"
-              alt=""
-              className="w-[90px] will-change-transform md:w-[160px]"
-              style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.65))" }}
-            />
-          </div>
-
-          {/* 2. BLACKHOLE */}
-          <div className="absolute right-[12%] top-[16%] z-10" style={{ animation: "blackholePulse 8s ease-in-out infinite" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/blackhole.png"
-              alt=""
-              className="w-[100px] will-change-transform md:w-[180px]"
-              style={{
-                filter:
-                  "brightness(1.25) contrast(1.2) drop-shadow(0 0 24px rgba(59,130,246,0.85)) drop-shadow(0 0 48px rgba(37,99,235,0.45))",
-              }}
-            />
-          </div>
-
-          {/* 3. ASTRONAUT */}
-          <div className="absolute bottom-[12%] left-[6%] z-10" style={{ animation: "walkFloat 20s ease-in-out infinite" }}>
-            <div style={{ animation: "walkStep 0.9s steps(2, end) infinite" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/astronaut.png"
-                alt=""
-                className="w-[85px] will-change-transform md:w-[150px]"
-                style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.6))" }}
-              />
-            </div>
-          </div>
-
-          {/* 4. ORBIT ROCKET */}
-          <div className="absolute -bottom-16 -left-16 z-10" style={{ animation: "rocketDiagonalPath 14s linear infinite" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/orbit.png"
-              alt=""
-              className="w-[100px] will-change-transform md:w-[180px]"
-              style={{
-                filter:
-                  "brightness(1.25) contrast(1.15) drop-shadow(0 0 20px rgba(96,165,250,0.8)) drop-shadow(0 0 40px rgba(59,130,246,0.5))",
-              }}
-            />
-          </div>
-
-          {/* 5. SATELLITE */}
-          <div className="absolute left-[40%] top-[36%] z-10" style={{ animation: "satelliteDrift 24s ease-in-out infinite" }}>
-            <div style={{ animation: "spinSlow 6s linear infinite" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/satellite.png"
-                alt=""
-                className="w-[70px] will-change-transform md:w-[120px]"
-                style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.65))" }}
-              />
-            </div>
-          </div>
-
-          {/* 6. ALIEN */}
-          <div className="absolute right-[10%] bottom-[16%] z-10" style={{ animation: "alienFloat 22s ease-in-out infinite" }}>
-            <div style={{ animation: "walkStep 1s steps(2, end) infinite" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/alien.png"
-                alt=""
-                className="w-[75px] will-change-transform md:w-[130px]"
-                style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.6))" }}
-              />
-            </div>
-          </div>
-
-          {/* 7. UFO */}
-          <div className="absolute left-[30%] top-[4%] z-10" style={{ animation: "ufoSpread 20s ease-in-out infinite" }}>
-            <div style={{ animation: "ufoSpin 8s linear infinite" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/ufo.png"
-                alt=""
-                className="w-[85px] will-change-transform md:w-[150px]"
-                style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 20px rgba(59,130,246,0.75))" }}
-              />
-            </div>
-          </div>
-        </div>
-
         <Particles />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
       </div>
 
-      {/* Content — z-10 so it always stays above background elements */}
+      {/* Space PNGs — z-0 so they sit ABOVE background (-z-10) but BELOW content (z-10) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-60 md:opacity-100"
+      >
+        {/* 1. SATURN */}
+        <div className="absolute left-[8%] top-[78%]" style={{ animation: "saturnSpin 32s ease-in-out infinite" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/saturn.png"
+            alt=""
+            className="w-[90px] will-change-transform md:w-[160px]"
+            style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.65))" }}
+          />
+        </div>
+
+        {/* 2. BLACKHOLE */}
+        <div className="absolute right-[12%] top-[16%]" style={{ animation: "blackholePulse 8s ease-in-out infinite" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/blackhole.png"
+            alt=""
+            className="w-[100px] will-change-transform md:w-[180px]"
+            style={{
+              filter:
+                "brightness(1.25) contrast(1.2) drop-shadow(0 0 24px rgba(59,130,246,0.85)) drop-shadow(0 0 48px rgba(37,99,235,0.45))",
+            }}
+          />
+        </div>
+
+        {/* 3. ASTRONAUT */}
+        <div className="absolute bottom-[12%] left-[6%]" style={{ animation: "walkFloat 20s ease-in-out infinite" }}>
+          <div style={{ animation: "walkStep 0.9s steps(2, end) infinite" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/astronaut.png"
+              alt=""
+              className="w-[85px] will-change-transform md:w-[150px]"
+              style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.6))" }}
+            />
+          </div>
+        </div>
+
+        {/* 4. ORBIT ROCKET */}
+        <div className="absolute -bottom-16 -left-16" style={{ animation: "rocketDiagonalPath 14s linear infinite" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/orbit.png"
+            alt=""
+            className="w-[100px] will-change-transform md:w-[180px]"
+            style={{
+              filter:
+                "brightness(1.25) contrast(1.15) drop-shadow(0 0 20px rgba(96,165,250,0.8)) drop-shadow(0 0 40px rgba(59,130,246,0.5))",
+            }}
+          />
+        </div>
+
+        {/* 5. SATELLITE */}
+        <div className="absolute left-[40%] top-[36%]" style={{ animation: "satelliteDrift 24s ease-in-out infinite" }}>
+          <div style={{ animation: "spinSlow 6s linear infinite" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/satellite.png"
+              alt=""
+              className="w-[70px] will-change-transform md:w-[120px]"
+              style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.65))" }}
+            />
+          </div>
+        </div>
+
+        {/* 6. ALIEN */}
+        <div className="absolute right-[10%] bottom-[16%]" style={{ animation: "alienFloat 22s ease-in-out infinite" }}>
+          <div style={{ animation: "walkStep 1s steps(2, end) infinite" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/alien.png"
+              alt=""
+              className="w-[75px] will-change-transform md:w-[130px]"
+              style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 16px rgba(96,165,250,0.6))" }}
+            />
+          </div>
+        </div>
+
+        {/* 7. UFO */}
+        <div className="absolute left-[30%] top-[4%]" style={{ animation: "ufoSpread 20s ease-in-out infinite" }}>
+          <div style={{ animation: "ufoSpin 8s linear infinite" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/ufo.png"
+              alt=""
+              className="w-[85px] will-change-transform md:w-[150px]"
+              style={{ filter: "brightness(1.2) contrast(1.15) drop-shadow(0 0 20px rgba(59,130,246,0.75))" }}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Content — z-10 so it always stays above PNGs */}
       <motion.div
         style={{ y: contentY, opacity: fade }}
         className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8"
