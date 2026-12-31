@@ -47,7 +47,7 @@ export function Navbar() {
 
   function go(e: MouseEvent<HTMLAnchorElement>, id: string) {
     setOpen(false);
-    if (!isHome) return; // normal navigation to /#id
+    if (!isHome) return;
     e.preventDefault();
     const el = document.getElementById(id);
     if (el) {
@@ -65,7 +65,7 @@ export function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className={`glass-nav flex w-full max-w-7xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6 ${
+        className={`glass-nav relative z-50 flex w-full max-w-7xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6 ${
           scrolled ? "is-scrolled" : ""
         }`}
       >
@@ -124,47 +124,60 @@ export function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, y: -16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="glass glass-strong absolute inset-x-3 top-[4.6rem] max-h-[calc(100dvh-6rem)] overflow-auto rounded-3xl p-5 sm:inset-x-6 lg:hidden"
-          >
-            <ul className="flex flex-col">
-              {NAV_LINKS.map((l, i) => (
-                <motion.li
-                  key={l.id}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i + 0.1 }}
-                >
-                  <a
-                    href={href(l.id)}
-                    onClick={(e) => go(e, l.id)}
-                    className={`block border-b border-white/5 px-2 py-3.5 text-base ${
-                      isHome && active === l.id ? "text-white" : "text-slate-400"
-                    }`}
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+            />
+
+            {/* Menu panel */}
+            <motion.div
+              id="mobile-menu"
+              initial={{ opacity: 0, y: -16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="glass glass-strong absolute inset-x-3 top-[4.6rem] z-50 max-h-[calc(100dvh-6rem)] overflow-auto rounded-3xl p-5 sm:inset-x-6 lg:hidden"
+            >
+              <ul className="flex flex-col">
+                {NAV_LINKS.map((l, i) => (
+                  <motion.li
+                    key={l.id}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 * i + 0.1 }}
                   >
-                    {l.label}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-            <div className="mt-5 flex flex-col gap-3">
-              <Link
-                href="/investor-login"
-                onClick={() => setOpen(false)}
-                className="btn-glass"
-              >
-                <LogIn className="h-4 w-4" aria-hidden /> Investor Login
-              </Link>
-              <a href={href("enquiry")} onClick={(e) => go(e, "enquiry")} className="btn-glass btn-glow">
-                Become an Investor
-              </a>
-            </div>
-          </motion.div>
+                    <a
+                      href={href(l.id)}
+                      onClick={(e) => go(e, l.id)}
+                      className={`block border-b border-white/5 px-2 py-3.5 text-base ${
+                        isHome && active === l.id ? "text-white" : "text-slate-400"
+                      }`}
+                    >
+                      {l.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+              <div className="mt-5 flex flex-col gap-3">
+                <Link
+                  href="/investor-login"
+                  onClick={() => setOpen(false)}
+                  className="btn-glass"
+                >
+                  <LogIn className="h-4 w-4" aria-hidden /> Investor Login
+                </Link>
+                <a href={href("enquiry")} onClick={(e) => go(e, "enquiry")} className="btn-glass btn-glow">
+                  Become an Investor
+                </a>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

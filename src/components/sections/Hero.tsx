@@ -47,7 +47,11 @@ export function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.2]);
 
   return (
-    <section id="home" ref={ref} className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-32">
+    <section
+      id="home"
+      ref={ref}
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-32"
+    >
       {/* cinematic background */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,#101624_0%,#05060a_62%)]" />
@@ -61,9 +65,8 @@ export function Hero() {
         <div className="trail left-[10%] top-[52%]" style={{ animationDelay: "-3s", width: "28vw" }} />
         <div className="trail left-[30%] top-[72%]" style={{ animationDelay: "-5s", width: "34vw" }} />
 
-        {/* Character-animated Space PNGs — full screen spread */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-
+        {/* Character-animated Space PNGs — desktop only (mobile-la overlap aagadhu) */}
+        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
           {/* 1. SATURN */}
           <div className="absolute left-[8%] top-[78%] z-10" style={{ animation: "saturnSpin 32s ease-in-out infinite" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -82,7 +85,10 @@ export function Hero() {
               src="/blackhole.png"
               alt=""
               className="w-[180px] will-change-transform"
-              style={{ filter: "brightness(1.25) contrast(1.2) drop-shadow(0 0 24px rgba(59,130,246,0.85)) drop-shadow(0 0 48px rgba(37,99,235,0.45))" }}
+              style={{
+                filter:
+                  "brightness(1.25) contrast(1.2) drop-shadow(0 0 24px rgba(59,130,246,0.85)) drop-shadow(0 0 48px rgba(37,99,235,0.45))",
+              }}
             />
           </div>
 
@@ -99,7 +105,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* 4. ORBIT ROCKET — bottom-left to top-right 45° diagonal, munnokki */}
+          {/* 4. ORBIT ROCKET */}
           <div className="absolute -bottom-16 -left-16 z-10" style={{ animation: "rocketDiagonalPath 14s linear infinite" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -107,7 +113,8 @@ export function Hero() {
               alt=""
               className="w-[180px] will-change-transform"
               style={{
-                filter: "brightness(1.25) contrast(1.15) drop-shadow(0 0 20px rgba(96,165,250,0.8)) drop-shadow(0 0 40px rgba(59,130,246,0.5))",
+                filter:
+                  "brightness(1.25) contrast(1.15) drop-shadow(0 0 20px rgba(96,165,250,0.8)) drop-shadow(0 0 40px rgba(59,130,246,0.5))",
               }}
             />
           </div>
@@ -150,14 +157,17 @@ export function Hero() {
               />
             </div>
           </div>
-
         </div>
 
         <Particles />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
       </div>
 
-      <motion.div style={{ y: contentY, opacity: fade }} className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+      {/* Content — z-10 so it always stays above background elements */}
+      <motion.div
+        style={{ y: contentY, opacity: fade }}
+        className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8"
+      >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -187,7 +197,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1, delay: 3.0, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
+          className="relative z-10 mt-7 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
         >
           Be part of an ambitious next-generation social technology venture. Partner with us to build, innovate and
           grow the future of digital connectivity.
@@ -197,9 +207,8 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 3.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-9 flex flex-wrap items-center gap-4"
+          className="relative z-10 mt-9 flex flex-wrap items-center gap-4"
         >
-          {/* Plain Glass Buttons (no colored glow) */}
           <MagneticButton href="#opportunity" className="btn-glass">
             Explore Investment <ArrowRight className="h-4 w-4" aria-hidden />
           </MagneticButton>
@@ -208,7 +217,7 @@ export function Hero() {
           </MagneticButton>
         </motion.div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-[1.55fr_1fr_1fr] lg:mt-20 lg:max-w-5xl">
+        <div className="relative z-10 mt-14 grid gap-4 md:grid-cols-[1.55fr_1fr_1fr] lg:mt-20 lg:max-w-5xl">
           {cards.map((c, i) => (
             <motion.div
               key={c.label}
@@ -216,13 +225,11 @@ export function Hero() {
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
               transition={{ duration: 1.1, delay: 3.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformPerspective: 900 }}
-              className={c.offset}
+              className={`relative z-10 ${c.offset}`}
             >
               <div className="animate-float" style={{ animationDelay: `${c.delay}s` }}>
                 <Glass className="rounded-3xl p-5 sm:p-6">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-slate-500">
-                    {i + 1}
-                  </p>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-slate-500">{i + 1}</p>
                   <p className="font-display text-silver mt-3 whitespace-nowrap text-[clamp(1.15rem,2vw,1.4rem)] font-semibold tracking-tight">
                     {c.value}
                   </p>
