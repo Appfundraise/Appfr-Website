@@ -143,43 +143,45 @@ export function Navbar() {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="fixed inset-x-3 top-[4.85rem] z-[100] mx-auto max-w-lg sm:inset-x-6 lg:hidden"
             >
-              <div className="glass glass-strong max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl p-4 sm:p-5">
-                <ul className="flex flex-col gap-1">
-                  {NAV_LINKS.map((l, i) => {
-                    const isActive = isHome && active === l.id;
-                    return (
-                      <motion.li
-                        key={l.id}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.04 * i + 0.05 }}
-                      >
-                        <a
-                          href={href(l.id)}
-                          onClick={(e) => go(e, l.id)}
-                          aria-current={isActive ? "true" : undefined}
-                          className={`flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium transition-colors ${
-                            isActive
-                              ? "border border-white/15 bg-white/[0.08] text-white"
-                              : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
-                          }`}
+              <div className="glass glass-strong overflow-hidden rounded-3xl">
+                <div className="no-scrollbar max-h-[calc(100dvh-6.5rem)] overflow-y-auto p-4 sm:p-5">
+                  <ul className="flex flex-col gap-1">
+                    {NAV_LINKS.map((l, i) => {
+                      const isActive = isHome && active === l.id;
+                      return (
+                        <motion.li
+                          key={l.id}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.04 * i + 0.05 }}
                         >
-                          <span>{l.label}</span>
-                          {isActive && <span className="h-1.5 w-1.5 rounded-full bg-electric" />}
-                        </a>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
+                          <a
+                            href={href(l.id)}
+                            onClick={(e) => go(e, l.id)}
+                            aria-current={isActive ? "true" : undefined}
+                            className={`flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                              isActive
+                                ? "border border-white/15 bg-white/[0.08] text-white"
+                                : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
+                            }`}
+                          >
+                            <span>{l.label}</span>
+                            {isActive && <span className="h-1.5 w-1.5 rounded-full bg-electric" />}
+                          </a>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
 
-                <div className="mt-4 border-t border-white/10 pt-4">
-                  <a
-                    href={href("enquiry")}
-                    onClick={(e) => go(e, "enquiry")}
-                    className="btn-glass btn-glow w-full justify-center px-5 py-3 text-sm font-medium"
-                  >
-                    Become an Investor
-                  </a>
+                  <div className="mt-4 border-t border-white/10 pt-4">
+                    <a
+                      href={href("enquiry")}
+                      onClick={(e) => go(e, "enquiry")}
+                      className="btn-glass btn-glow w-full justify-center px-5 py-3 text-sm font-medium"
+                    >
+                      Become an Investor
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.div>

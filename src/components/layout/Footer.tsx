@@ -154,10 +154,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/5">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:px-8">
-          <p>© {new Date().getFullYear()} AppFR. All rights reserved.</p>
-          <p>Proposed terms only · Not an offer of securities · Investment involves risk</p>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 px-5 pb-24 pt-7 text-center sm:px-8 sm:pb-10">
+          <p className="text-xs font-medium tracking-wide text-slate-300">
+            © {new Date().getFullYear()} AppFR. All rights reserved.
+          </p>
+          <p className="text-[11px] leading-relaxed text-slate-500">
+            Proposed terms only · Not an offer of securities · Investment involves risk
+          </p>
         </div>
       </div>
     </footer>

@@ -26,7 +26,6 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
   background: #04060c;
-  overflow-x: clip;
 }
 
 body {
@@ -34,7 +33,16 @@ body {
   color: #bfdbfe;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  overflow-x: hidden;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {

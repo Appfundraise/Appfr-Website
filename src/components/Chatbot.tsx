@@ -162,7 +162,7 @@ export function Chatbot() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] sm:bottom-7 sm:right-7">
+    <div className="fixed bottom-5 right-4 z-[70] sm:bottom-7 sm:right-7">
       {open && (
         <section
           aria-label="Kelly - AppFR AI Model"
